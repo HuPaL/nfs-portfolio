@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- HUD plate with clipped corners, like the .mw-panel cards -->
+  <path d="M0 0H48L64 16V64H16L0 48Z" fill="#0e0c0a"/>
+  <path d="M3 3H46.8L61 17.2V61H17.2L3 46.8Z" fill="none" stroke="#f59e0b" stroke-width="3"/>
+  <!-- PH monogram -->
+  <path d="M14 18H27Q34 18 34 25Q34 32 27 32H21V44H14ZM21 24V26H26.5Q27 26 27 25Q27 24 26.5 24Z" fill="#fbbf24" fill-rule="evenodd"/>
+  <path d="M38 18H45V28H48V18H55V44H48V34H45V44H38Z" fill="#f59e0b"/>
+  <!-- Nitro bar -->
+  <rect x="14" y="49" width="30" height="4" fill="#22d3ee"/>
+</svg>

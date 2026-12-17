@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+:root {
+  --mw-amber: #f59e0b;
+  --mw-gold: #fbbf24;
+  --mw-crimson: #ef4444;
+  --mw-cyan: #22d3ee;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #090807;
+  color: #f5f5f4;
+  font-family: 'Rajdhani', sans-serif;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: 'Rajdhani', sans-serif;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Fixed 3D WebGL Viewport */
+#webgl-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  display: block;
+}
+
+/* 2005 Sepia / High-Contrast Vignette & Scanlines Overlay */
+.mw-vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(circle at 50% 45%, transparent 45%, rgba(0, 0, 0, 0.78) 100%);
+}
+
+.mw-scanlines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.08;
+  background: repeating-linear-gradient(
+  0deg,
+  rgba(255, 255, 255, 0.15) 0px,
+  rgba(255, 255, 255, 0.15) 1px,
+  transparent 1px,
+  transparent 3px
+  );
+}
+
+/* Story Sections */
+.story-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 6.5rem 1.25rem 6.5rem 1.25rem;
+  position: relative;
+}
+
+/* Most Wanted Angular HUD Panel */
+.mw-panel {
+  background: linear-gradient(135deg, rgba(14, 12, 10, 0.88) 0%, rgba(24, 20, 16, 0.82) 100%);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  border-left: 4px solid #f59e0b;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), inset 0 0 24px rgba(245, 158, 11, 0.06);
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+}
+
+.mw-stamp {
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.9);
+}
+
+.mw-btn {
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mw-btn:active {
+  transform: scale(0.97);
+}
+
+.tuning-bar-fill {
+  background: linear-gradient(90deg, #d97706 0%, #fbbf24 100%);
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.6);
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Nitro Flash Overlay */
+#nitro-flash {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  background: radial-gradient(circle at center, transparent 40%, rgba(34, 211, 238, 0.28) 100%);
+  transition: opacity 0.25s ease;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0c0a09;
+}
+::-webkit-scrollbar-thumb {
+  background: #f59e0b;
+}
+
+/* Sliding hover highlight for the top navigation (CSS anchor positioning).
+   The hovered/focused item becomes the anchor; one pill follows it. */
+.nav-item:hover,
+.nav-item:focus-visible {
+  anchor-name: --nav-hover;
+}
+
+/* Cover the flex gap between items so :hover (and the anchor) never drops
+   while the cursor travels from one item to the next. */
+.nav-item::before {
+  content: '';
+  position: absolute;
+  inset: 0 -2px;
+}
+
+.nav-hover-pill {
+  position: absolute;
+  position-anchor: --nav-hover;
+  left: anchor(left);
+  right: anchor(right);
+  top: anchor(top);
+  bottom: anchor(bottom);
+  background: rgba(245, 158, 11, 0.2);
+  border: 1px solid rgba(245, 158, 11, 0.6);
+  pointer-events: none;
+  opacity: 0;
+  transition: left 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    right 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease;
+}
+
+.mw-nav:has(.nav-item:hover, .nav-item:focus-visible) .nav-hover-pill {
+  opacity: 1;
+}
+
+/* Browsers without anchor positioning: no pill, buttons keep their own hover colour */
+@supports not (anchor-name: --a) {
+  .nav-hover-pill {
+    display: none;
+  }
+}
